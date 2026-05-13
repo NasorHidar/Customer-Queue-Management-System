@@ -1,132 +1,266 @@
-# Customer Queue Management System with Scheduling Algorithms (GUI)
+<div align="center">
 
-This project is a Python-based **Customer Queue Management System** that simulates classical **CPU scheduling algorithms** using a clean and interactive **Tkinter GUI**. It includes real-time Gantt chart generation, per-customer statistics, export features, and multiple scheduling models — including the preemptive **SRTF (Shortest Remaining Time First)** algorithm.
+<h1>🖥️ Customer Queue Management System</h1>
 
----
+<p>
+  <strong>A professional-grade CPU scheduling simulator with a premium dark-mode GUI, real-time Gantt charts, algorithm comparison, step-by-step animation, and full CSV I/O — built in pure Python.</strong>
+</p>
 
-## 🔧 Features
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Tkinter-GUI-green?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Matplotlib-Charts-orange?style=for-the-badge&logo=matplotlib"/>
+  <img src="https://img.shields.io/badge/Pandas-Metrics-red?style=for-the-badge&logo=pandas"/>
+  <img src="https://img.shields.io/badge/Tests-33%20Passing-brightgreen?style=for-the-badge&logo=pytest"/>
+  <img src="https://img.shields.io/badge/License-Educational-lightgrey?style=for-the-badge"/>
+</p>
 
-### ✔ Interactive GUI
-
-* Add, edit, or remove customers.
-* Input arrival time, burst time, and priority.
-* Choose a scheduling algorithm from a dropdown.
-* Supports Round Robin with a custom time quantum.
-
-### ✔ Implemented Scheduling Algorithms
-
-* **FCFS** (First Come First Serve)
-* **SJF** (Shortest Job First, Non-preemptive)
-* **SRTF** (Shortest Remaining Time First, Preemptive)
-* **Priority Scheduling** (Non-preemptive)
-* **Round Robin** (Preemptive, time-sliced)
-
-### ✔ Real-Time Gantt Chart
-
-* Embedded Matplotlib plot inside a Tkinter window.
-* Updates instantly after each simulation.
-
-### ✔ Automated Statistics
-
-For every customer:
-
-* Start Time
-* Completion Time
-* Waiting Time
-* Turnaround Time
-* Response Time (if implemented)
-
-### ✔ Export Options
-
-* Export statistics to **CSV**.
-* Save Gantt chart as **PNG** or **PDF**.
+</div>
 
 ---
 
-## 🛠 Requirements
+## 📋 Table of Contents
 
-Install dependencies:
+- [Overview](#-overview)
+- [Features](#-features)
+- [Algorithms](#-scheduling-algorithms)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Metrics Reference](#-metrics-reference)
+- [Running Tests](#-running-tests)
+- [Changelog](#-changelog)
 
-```bash
-pip install matplotlib pandas
+---
+
+## 🔭 Overview
+
+The **Customer Queue Management System** simulates how different CPU scheduling strategies process a queue of customers (processes). It is designed as both an **interactive learning tool** and a **reference implementation** for classical scheduling theory.
+
+The application allows you to:
+
+- Define a set of customers with arrival time, service duration, and priority
+- Select any of **6 scheduling algorithms** from a dropdown
+- Instantly visualize execution as a **color-coded Gantt chart**
+- Inspect per-customer metrics — Waiting, Turnaround, and Response Time
+- **Compare all algorithms side-by-side** in a dedicated comparison tab
+- **Animate** the Gantt chart bar-by-bar for step-by-step understanding
+- **Import** customer sets from CSV and **export** results for further analysis
+
+---
+
+## ✨ Features
+
+### 🎨 Premium Dark/Light GUI
+- Smooth **dark mode** by default (toggle anytime via `View → Toggle Dark/Light Mode`)
+- Built with Tkinter + ttk `clam` theme — custom-styled throughout
+- Matplotlib charts are fully theme-aware (backgrounds, labels, grid lines all adapt)
+
+### 📊 Real-Time Gantt Chart
+- Color-coded bars — each customer gets a unique, perceptually distinct colour
+- Centred labels inside bars (`start → finish`) with smart overflow for narrow bars
+- Instantly redraws on every simulation run
+
+### 🔍 Algorithm Comparison Tab
+- **"⚡ Compare All"** button runs all 6 algorithms in one click
+- Bar chart shows average Waiting / Turnaround / Response time per algorithm
+- Summary table lists exact averages for quick side-by-side analysis
+
+### 🎬 Step-by-Step Animation
+- **"🎬 Animate"** button plays the Gantt chart customer-by-customer
+- 600 ms per step — ideal for teaching or presentations
+
+### 🗂️ Sortable Metrics Table
+- Click **any column header** to sort ascending or descending (▲/▼ indicator)
+- A highlighted **Average row** at the bottom shows mean Waiting, Turnaround, and Response time
+
+### 📥 CSV Import / Export
+- **Import**: `File → Import Customers (CSV)` — loads `Arrival`, `Service`, `Priority` columns
+- **Export**: `File → Export Results (CSV)` — saves the full metrics DataFrame
+- **Save Plot**: exports the current Gantt chart as PNG or PDF
+
+### ✅ Robust Input Validation
+- Rejects negative arrival times
+- Rejects zero or negative service times
+- Type-safe parsing with descriptive error dialogs
+
+---
+
+## 🧠 Scheduling Algorithms
+
+| Algorithm | Preemptive | Strategy | Starvation Risk |
+|---|:---:|---|:---:|
+| **FCFS** — First Come First Serve | ❌ | Processes in strict arrival order | No |
+| **SJF** — Shortest Job First | ❌ | Shortest burst-time job runs next | Yes |
+| **SRTF** — Shortest Remaining Time First | ✅ | Preempts when a shorter job arrives | Yes |
+| **Priority NP** — Priority (Non-preemptive) | ❌ | Lowest priority value runs next | Yes |
+| **Priority P** — Priority (Preemptive) | ✅ | Preempts on higher-priority arrival | Yes |
+| **Round Robin** | ✅ | Equal CPU time slices (configurable quantum) | No |
+
+> **Priority convention:** a lower numeric value means *higher* priority (e.g. `1` runs before `3`).
+
+---
+
+## 📁 Project Structure
+
+```
+Customer-Queue-Management-System/
+│
+├── src/                        # Core application package
+│   ├── __init__.py
+│   ├── models.py               # Customer dataclass with metric properties
+│   ├── algorithms.py           # All 6 scheduling algorithms + run_all()
+│   ├── metrics.py              # compute_metrics(), plot_gantt(), plot_comparison()
+│   └── gui.py                  # Full QueueGUI — layout, controls, events
+│
+├── tests/                      # Test suite
+│   ├── __init__.py
+│   └── test_algorithms.py      # 33 pytest tests across all algorithms + edge cases
+│
+├── queue_gui.py                # Entry point
+├── requirements.txt            # Direct dependencies only
+└── README.md
 ```
 
-Tkinter comes with standard Python installations on Windows/Linux/macOS.
+---
+
+## ⚙️ Installation
+
+### Prerequisites
+- Python **3.10** or later
+- Tkinter (bundled with standard Python on Windows, macOS, and most Linux distros)
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/your-username/Customer-Queue-Management-System.git
+cd Customer-Queue-Management-System
+```
+
+### 2. (Optional) Create a virtual environment
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
 ---
 
-## ▶ How to Run
+## ▶️ Usage
 
-1. Place the project file: `queue_gui.py` in your working directory.
-2. Open a terminal inside that directory.
-3. Run:
-
+### Launch the application
 ```bash
 python queue_gui.py
 ```
 
-4. The GUI window will open.
+### Workflow
+1. **Add customers** — enter Arrival, Service, and Priority values, then click **➕ Add**
+2. **Select an algorithm** from the dropdown  
+   *(for Round Robin, set the time Quantum — the field is hidden for other algorithms)*
+3. Click **▶ Run** to simulate — the Gantt chart and metrics table update instantly
+4. Click **⚡ Compare All** to benchmark all 6 algorithms simultaneously
+5. Click **🎬 Animate** for a step-by-step Gantt playback
+6. Use **File → Import Customers** to load a CSV, or **Export Results** to save metrics
 
----
+### CSV Import Format
+Your CSV file must contain these column headers (case-insensitive):
 
-## 📌 How to Use the Application
-
-1. Enter customer details (Arrival Time, Burst Time, Priority).
-2. Click **Add Customer** to include them in the queue.
-3. Select a scheduling algorithm from the dropdown.
-4. For Round Robin: enter a time quantum.
-5. Click **Run Simulation**.
-6. View:
-
-   * Gantt chart
-   * Statistics table
-7. Export using the **Export Stats / Save Plot** buttons.
-
----
-
-## 📘 Project Structure
-
-```
-queue_gui.py        # Main application (GUI + algorithms + plotting)
-README              # Project documentation
+```csv
+Arrival,Service,Priority
+0,5,2
+2,3,1
+4,1,4
+6,2,3
 ```
 
 ---
 
-## 🧠 Scheduling Models Summary
+## 📐 Metrics Reference
 
-* **FCFS:** Processes handled in arrival order.
-* **SJF:** Process with the smallest burst executes first.
-* **SRTF:** Preemptive version of SJF using remaining time.
-* **Priority:** Lower priority value = higher priority.
-* **Round Robin:** Each process gets an equal CPU slice.
+| Metric | Formula | Description |
+|---|---|---|
+| **Start Time** | — | The moment a customer first receives service |
+| **Finish Time** | — | The moment a customer completes service |
+| **Waiting Time** | `Start − Arrival` | Total time spent in the ready queue |
+| **Turnaround Time** | `Finish − Arrival` | Total time from arrival to completion |
+| **Response Time** | `Start − Arrival` | Time until the customer receives first service |
 
----
-
-## 📊 Outputs
-
-You will get:
-
-* A visual Gantt chart of execution.
-* A detailed table of calculated metrics.
-* Optional CSV export for analysis.
-* Optional PNG/PDF export of charts.
+> For non-preemptive algorithms, Response Time equals Waiting Time.  
+> A future version tracking first-preemption events will differentiate these for preemptive algorithms.
 
 ---
 
-## 🚀 Future Improvements
+## 🧪 Running Tests
 
-* Add animation of scheduling execution.
-* Dashboard with average waiting/turnaround comparisons.
-* Add multi-core scheduling simulation.
-* Implement preemptive priority scheduling.
+The project ships with **33 pytest tests** covering all algorithms, metric correctness, edge cases, and the SJF sort-order bug regression.
+
+```bash
+python -m pytest tests/ -v
+```
+
+Expected output:
+```
+collected 33 items
+
+tests/test_algorithms.py::TestFCFS::test_order_and_start          PASSED
+tests/test_algorithms.py::TestFCFS::test_finish_times             PASSED
+...
+tests/test_algorithms.py::TestEdgeCases::test_large_service_time  PASSED
+
+========================= 33 passed in 0.09s =========================
+```
+
+### Test coverage areas
+
+| Class | Tests | What is covered |
+|---|:---:|---|
+| `TestFCFS` | 6 | Order, start/finish times, waiting, idle gaps, same-arrival |
+| `TestSJF` | 5 | Shortest-first ordering, sort-order bug regression |
+| `TestSRTF` | 4 | Preemption, total time, fast-job completion |
+| `TestPriorityNP` | 3 | Priority ordering, determinism |
+| `TestPriorityP` | 4 | Preemption, waiting time ordering |
+| `TestRoundRobin` | 5 | Quantum behaviour, total time, single customer |
+| `TestRunAll` | 3 | All-algorithm runner correctness |
+| `TestEdgeCases` | 3 | Single customer, idle CPU gap, large burst |
+
+---
+
+## 📝 Changelog
+
+### v2.0 — May 2026
+- ✅ **Fixed** SJF returning results in wrong order (unsorted `finished` list)
+- ✅ **Fixed** overly broad `except Exception` replaced with specific handlers
+- ✅ **Fixed** missing input validation for arrival and service times
+- ✅ **Fixed** uninitialized `last_df` / `last_fig` attributes
+- ✅ **Implemented** Response Time metric (was documented but missing)
+- 🆕 Preemptive Priority Scheduling algorithm
+- 🆕 Algorithm Comparison tab with bar chart and summary table
+- 🆕 Step-by-step Gantt animation
+- 🆕 Dark / Light theme toggle
+- 🆕 Color-coded Gantt bars with smart label placement
+- 🆕 Sortable metrics columns (click header)
+- 🆕 Average summary row in metrics table
+- 🆕 CSV import support
+- 🆕 Menu bar with File / View / Help
+- 🆕 Live status bar
+- 🆕 Dynamic Quantum field (only visible for Round Robin)
+- 🆕 Modular architecture (`src/` package)
+- 🆕 33-test pytest suite
+
+### v1.0 — Initial Release
+- FCFS, SJF, SRTF, Priority NP, Round Robin
+- Single-file Tkinter GUI with embedded Gantt chart
+- CSV export and PNG/PDF plot export
 
 ---
 
 ## 📄 License
 
-This project is for educational and academic use.
-
----
-
-For enhancements or troubleshooting, feel free to request updates anytime.
+This project is provided for **educational and academic use**.  
+Feel free to fork, extend, and learn from it.
