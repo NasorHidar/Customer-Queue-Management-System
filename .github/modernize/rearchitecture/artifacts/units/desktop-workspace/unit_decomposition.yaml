@@ -1,0 +1,7 @@
+unit: desktop-workspace
+commit: false
+candidate_splits:
+  - id: "src/gui.py:58-541"
+    drivers: [concern_split, protocol_split]
+    rationale: "The GUI class combines UI state, validation, dispatch, CSV I/O, chart state, and animation concerns, making focused test seams difficult."
+    source_slice: {file: src/gui.py, lines: [58, 541]}

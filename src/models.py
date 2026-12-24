@@ -1,8 +1,9 @@
 """
 models.py — Customer dataclass with computed metric properties.
 """
-from dataclasses import dataclass
-from typing import Optional
+
+from dataclasses import dataclass, field
+from typing import List, Optional, Tuple
 
 
 @dataclass
@@ -16,9 +17,17 @@ class Customer:
     start: Optional[int] = None
     finish: Optional[int] = None
     remaining: Optional[int] = None
+    execution_segments: List[Tuple[int, int]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.remaining = self.service
+
+    def reset_scheduling_state(self) -> None:
+        """Reset mutable simulation fields before a fresh scheduling run."""
+        self.start = None
+        self.finish = None
+        self.remaining = self.service
+        self.execution_segments = []
 
     # ------------------------------------------------------------------ #
     # Computed scheduling metrics                                          #
@@ -26,10 +35,10 @@ class Customer:
 
     @property
     def waiting_time(self) -> Optional[int]:
-        """Time spent waiting before first execution begins."""
-        if self.start is None:
+        """Total time spent waiting while the customer was not executing."""
+        if self.finish is None:
             return None
-        return self.start - self.arrival
+        return max(0, self.finish - self.arrival - self.service)
 
     @property
     def turnaround_time(self) -> Optional[int]:

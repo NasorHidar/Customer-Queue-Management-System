@@ -1,0 +1,157 @@
+metadata:
+  generated: "2026-12-24"
+  source_tasks: "User high-priority improvement request"
+  last_updated: "2026-12-24"
+summary:
+  total_tasks: 4
+  completed_tasks: 4
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+tasks:
+  - task_id: "HP-1-round-robin-validation"
+    description: "Reject invalid quantum and customer scheduling inputs."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/algorithms.py"
+          changes:
+            - line_start: 18
+              line_end: 54
+              change_type: "modified"
+              description: "Added customer and quantum validation."
+        - file: "src/gui.py"
+          changes:
+            - line_start: 386
+              line_end: 392
+              change_type: "modified"
+              description: "Added GUI quantum parse validation."
+    verification:
+      build_passed: true
+      test_results:
+        command: "python -m pytest tests -q"
+        passed: 48
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Round Robin and customer input validation tests pass."
+    upstream_trace:
+      plan_item: "High-Priority 1"
+      requirements: ["HP-1"]
+      full_trace: "HP-1 -> HP-1-round-robin-validation -> src/algorithms.py"
+
+  - task_id: "HP-2-preemption-metrics-and-gantt"
+    description: "Track execution segments and calculate correct waiting/response metrics."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/models.py"
+          changes:
+            - line_start: 9
+              line_end: 44
+              change_type: "modified"
+              description: "Added execution state and metrics."
+        - file: "src/algorithms.py"
+          changes:
+            - line_start: 106
+              line_end: 222
+              change_type: "modified"
+              description: "Recorded execution segments."
+        - file: "src/metrics.py"
+          changes:
+            - line_start: 66
+              line_end: 117
+              change_type: "modified"
+              description: "Rendered multiple execution segments."
+    verification:
+      build_passed: true
+      test_results:
+        command: "python -m pytest tests -q"
+        passed: 48
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "SRTF and Round Robin metric tests pass."
+    upstream_trace:
+      plan_item: "High-Priority 2"
+      requirements: ["HP-2"]
+      full_trace: "HP-2 -> HP-2-preemption-metrics-and-gantt -> src/models.py; src/metrics.py"
+
+  - task_id: "HP-3-finished-result-validation"
+    description: "Reject unfinished scheduling results instead of fabricating metrics."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/metrics.py"
+          changes:
+            - line_start: 25
+              line_end: 58
+              change_type: "modified"
+              description: "Raises on missing start or finish values."
+    verification:
+      build_passed: true
+      test_results:
+        command: "python -m pytest tests -q"
+        passed: 48
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Unfinished-result metrics test passes."
+    upstream_trace:
+      plan_item: "High-Priority 3"
+      requirements: ["HP-3"]
+      full_trace: "HP-3 -> HP-3-finished-result-validation -> src/metrics.py"
+
+  - task_id: "HP-4-atomic-csv-import"
+    description: "Parse and validate the full CSV before changing queue state."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/csv_io.py"
+          changes:
+            - line_start: 1
+              line_end: 67
+              change_type: "created"
+              description: "Added strict atomic CSV parser."
+        - file: "src/gui.py"
+          changes:
+            - line_start: 497
+              line_end: 511
+              change_type: "modified"
+              description: "Appends only fully validated rows."
+    verification:
+      build_passed: true
+      test_results:
+        command: "python -m pytest tests -q"
+        passed: 48
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "CSV header, integer, range, and atomicity tests pass."
+    upstream_trace:
+      plan_item: "High-Priority 4"
+      requirements: ["HP-4"]
+      full_trace: "HP-4 -> HP-4-atomic-csv-import -> src/csv_io.py"
+pending_tasks: []
+untracked_changes: []
+traceability_chain:
+  - chain_id: "TRACE-HP"
+    plan_phase: "High-priority"
+    plan_item: "1-4"
+    tasks:
+      - "HP-1-round-robin-validation"
+      - "HP-2-preemption-metrics-and-gantt"
+      - "HP-3-finished-result-validation"
+      - "HP-4-atomic-csv-import"
+    files:
+      - "src/algorithms.py"
+      - "src/models.py"
+      - "src/metrics.py"
+      - "src/gui.py"
+      - "src/csv_io.py"
+    status: "complete"
+validation:
+  passed: true
+  errors: []
+  warnings: []
+  blocking_issues: []

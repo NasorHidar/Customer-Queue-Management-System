@@ -1,0 +1,15 @@
+unit: desktop-workspace
+bindings:
+  - type: convention
+    name: "Tk root → QueueGUI"
+    source_loc: "queue_gui.py:9"
+    target: "QueueGUI"
+    must_appear_in_target: true
+    notes: "Construct QueueGUI after creating the Tk root."
+  - type: route-declaration
+    name: "Tk menu commands"
+    source_loc: "src/gui.py:105"
+    target: "QueueGUI menu callbacks"
+    must_appear_in_target: true
+    notes: "File, View, and Help commands remain user-accessible."
+runtime_config: []

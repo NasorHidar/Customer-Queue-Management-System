@@ -1,0 +1,15 @@
+flows:
+  - name: customer-queue-passed-to-scheduler
+    medium: framework-context
+    key: "customer list"
+    writer:
+      unit: desktop-workspace
+      source_loc: "src/gui.py:384"
+    reader:
+      unit: scheduling-engine
+      source_loc: "src/algorithms.py:22"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Verify scheduling never mutates the GUI customer list; existing GUI copy behavior should remain."
+    notes: "GUI dispatch deep-copies customers before simulation; scheduling functions also deep-copy internally."

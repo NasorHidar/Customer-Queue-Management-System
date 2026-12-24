@@ -1,0 +1,52 @@
+batch_id: "UP-20261224"
+completed_tasks:
+  - "UP-1-chronological-animation"
+  - "UP-2-ui-lifecycle-cleanup"
+  - "UP-3-console-entrypoint-package"
+  - "UP-4-cross-platform-gui-tests"
+blocked_tasks: []
+files_changed:
+  UP-1-chronological-animation:
+    - file: "src/animation.py"
+      change_type: "created"
+      description: "Added chronological execution timeline snapshots."
+    - file: "src/gui.py"
+      change_type: "modified"
+      description: "Animated CPU segments rather than customer-ID order."
+  UP-2-ui-lifecycle-cleanup:
+    - file: "src/gui.py"
+      change_type: "modified"
+      description: "Added close protocol, animation cancellation, stale-result clearing, and callback cancellation on reruns."
+  UP-3-console-entrypoint-package:
+    - file: "pyproject.toml"
+      change_type: "modified"
+      description: "Included queue_gui.py and src in distribution metadata."
+  UP-4-cross-platform-gui-tests:
+    - file: "tests/test_gui_integration.py"
+      change_type: "created"
+      description: "Added display-aware Tkinter lifecycle and animation integration tests."
+    - file: ".github/workflows/tests.yml"
+      change_type: "modified"
+      description: "Added Windows, macOS, and Linux virtual-display test matrix."
+protocol_violation: false
+errors: []
+warnings: []
+test_results:
+  implementation:
+    command: "python -m pytest tests -q"
+    passed: 60
+    failed: 0
+    skipped: 0
+    failures: []
+  lint:
+    command: "ruff check src tests queue_gui.py"
+    passed: 60
+    failed: 0
+    skipped: 0
+    failures: []
+  package:
+    command: "python -m build --wheel --sdist"
+    passed: 2
+    failed: 0
+    skipped: 0
+    failures: []

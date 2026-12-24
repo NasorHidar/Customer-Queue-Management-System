@@ -1,0 +1,62 @@
+unit: desktop-workspace
+side_effects:
+  - source_loc: "src/gui.py:310"
+    effect: "Adds a Customer to the in-memory queue and increments next_id."
+    must_preserve: true
+  - source_loc: "src/gui.py:498"
+    effect: "Imports Customer rows from a CSV file."
+    must_preserve: true
+  - source_loc: "src/gui.py:515"
+    effect: "Exports the last result DataFrame to CSV."
+    must_preserve: true
+  - source_loc: "src/gui.py:529"
+    effect: "Saves the current Gantt figure as PNG or PDF."
+    must_preserve: true
+branches:
+  - source_loc: "src/gui.py:330"
+    condition: "Arrival, service, or priority is not an integer."
+    behavior: "Shows an Invalid Input error dialog and adds nothing."
+    must_preserve: true
+  - source_loc: "src/gui.py:336"
+    condition: "Arrival is negative."
+    behavior: "Rejects the customer."
+    must_preserve: true
+  - source_loc: "src/gui.py:339"
+    condition: "Service is less than 1."
+    behavior: "Rejects the customer."
+    must_preserve: true
+  - source_loc: "src/gui.py:384"
+    condition: "Round Robin is selected."
+    behavior: "Quantum input becomes enabled; otherwise it is disabled."
+    must_preserve: true
+  - source_loc: "src/gui.py:394"
+    condition: "No customers exist when running or comparing."
+    behavior: "Shows a warning and performs no simulation."
+    must_preserve: true
+  - source_loc: "src/gui.py:407"
+    condition: "Round Robin quantum is less than 1."
+    behavior: "Shows an Invalid Quantum error and performs no simulation."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/gui.py:511"
+    trigger: "CSV import cannot parse or open the file."
+    outcome: "Shows an Import Error dialog."
+    contract: "No exception escapes to the caller."
+    must_preserve: true
+  - source_loc: "src/gui.py:525"
+    trigger: "CSV export cannot write the selected file."
+    outcome: "Shows an Export Error dialog."
+    contract: "No exception escapes to the caller."
+    must_preserve: true
+  - source_loc: "src/gui.py:540"
+    trigger: "Plot save cannot write the selected file."
+    outcome: "Shows a Save Error dialog."
+    contract: "No exception escapes to the caller."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "src/gui.py:58"
+    scope: "Tk callbacks; no transaction boundary."
+    isolation: "none"
+    must_preserve: false

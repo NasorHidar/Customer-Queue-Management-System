@@ -1,0 +1,7 @@
+unit: metrics-and-visualization
+commit: false
+candidate_splits:
+  - id: "src/metrics.py:25-140"
+    drivers: [concern_split, protocol_split]
+    rationale: "The module combines tabular metric calculation and Matplotlib presentation, which can be tested and reused independently."
+    source_slice: {file: src/metrics.py, lines: [25, 140]}

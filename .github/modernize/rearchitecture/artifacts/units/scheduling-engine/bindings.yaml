@@ -1,0 +1,4 @@
+unit: scheduling-engine
+bindings: []
+reason: "Pure Python scheduling functions; no framework annotations or DI wiring."
+runtime_config: []

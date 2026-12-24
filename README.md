@@ -3,6 +3,10 @@
 <h1>🖥️ Customer Queue Management System</h1>
 
 <p>
+  <strong>Version 3.0 - 3D Anime Crystal-HUD Interface</strong>
+</p>
+
+<p>
   <strong>A professional-grade CPU scheduling simulator with a premium dark-mode GUI, real-time Gantt charts, algorithm comparison, step-by-step animation, and full CSV I/O — built in pure Python.</strong>
 </p>
 
@@ -11,7 +15,8 @@
   <img src="https://img.shields.io/badge/Tkinter-GUI-green?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/Matplotlib-Charts-orange?style=for-the-badge&logo=matplotlib"/>
   <img src="https://img.shields.io/badge/Pandas-Metrics-red?style=for-the-badge&logo=pandas"/>
-  <img src="https://img.shields.io/badge/Tests-33%20Passing-brightgreen?style=for-the-badge&logo=pytest"/>
+  <img src="https://img.shields.io/badge/Version-3.0-brightblue?style=for-the-badge&logo=github"/>
+  <img src="https://img.shields.io/badge/Tests-60%20Passing-brightgreen?style=for-the-badge&logo=pytest"/>
   <img src="https://img.shields.io/badge/License-Educational-lightgrey?style=for-the-badge"/>
 </p>
 
@@ -51,10 +56,12 @@ The application allows you to:
 
 ## ✨ Features
 
-### 🎨 Premium Dark/Light GUI
-- Smooth **dark mode** by default (toggle anytime via `View → Toggle Dark/Light Mode`)
-- Built with Tkinter + ttk `clam` theme — custom-styled throughout
-- Matplotlib charts are fully theme-aware (backgrounds, labels, grid lines all adapt)
+### ✦ 3D Anime Crystal-HUD GUI
+- Neon dark arena theme by default with a clean light crystal theme
+- Raised control panels, glowing accent buttons, and clear visual hierarchy
+- Branded header, queue-unit counter, status feedback, and keyboard shortcuts
+- Toggle themes from the header or `View → Toggle Dark / Light Mode`
+- Built with native Tkinter + ttk and theme-aware Matplotlib charts for Windows, macOS, and Linux
 
 ### 📊 Real-Time Gantt Chart
 - Color-coded bars — each customer gets a unique, perceptually distinct colour
@@ -111,13 +118,19 @@ Customer-Queue-Management-System/
 │   ├── models.py               # Customer dataclass with metric properties
 │   ├── algorithms.py           # All 6 scheduling algorithms + run_all()
 │   ├── metrics.py              # compute_metrics(), plot_gantt(), plot_comparison()
+│   ├── queue_state.py          # GUI-independent customer queue state
+│   ├── scheduling_service.py   # Algorithm dispatch and metrics orchestration
+│   ├── csv_io.py               # Strict, atomic customer CSV parsing
 │   └── gui.py                  # Full QueueGUI — layout, controls, events
 │
 ├── tests/                      # Test suite
 │   ├── __init__.py
-│   └── test_algorithms.py      # 33 pytest tests across all algorithms + edge cases
+│   ├── test_algorithms.py      # Scheduling algorithm, metrics, and validation tests
+│   └── test_csv_io.py          # Atomic CSV parsing and validation tests
 │
 ├── queue_gui.py                # Entry point
+├── pyproject.toml              # Package, pytest, and Ruff configuration
+├── .github/workflows/tests.yml # CI test and lint workflow
 ├── requirements.txt            # Direct dependencies only
 └── README.md
 ```
@@ -187,18 +200,17 @@ Arrival,Service,Priority
 |---|---|---|
 | **Start Time** | — | The moment a customer first receives service |
 | **Finish Time** | — | The moment a customer completes service |
-| **Waiting Time** | `Start − Arrival` | Total time spent in the ready queue |
+| **Waiting Time** | `Turnaround − Service` | Total time spent waiting outside CPU execution |
 | **Turnaround Time** | `Finish − Arrival` | Total time from arrival to completion |
 | **Response Time** | `Start − Arrival` | Time until the customer receives first service |
 
-> For non-preemptive algorithms, Response Time equals Waiting Time.  
-> A future version tracking first-preemption events will differentiate these for preemptive algorithms.
+> Response time is the time until first CPU execution. Waiting time is the total time outside CPU execution, including preemption gaps.
 
 ---
 
 ## 🧪 Running Tests
 
-The project ships with **33 pytest tests** covering all algorithms, metric correctness, edge cases, and the SJF sort-order bug regression.
+The project ships with **60 pytest tests** covering algorithms, metrics, CSV validation, queue state, scheduling services, GUI lifecycle, packaging, edge cases, and regressions.
 
 ```bash
 python -m pytest tests/ -v
@@ -206,14 +218,14 @@ python -m pytest tests/ -v
 
 Expected output:
 ```
-collected 33 items
+collected 60 items
 
 tests/test_algorithms.py::TestFCFS::test_order_and_start          PASSED
 tests/test_algorithms.py::TestFCFS::test_finish_times             PASSED
 ...
 tests/test_algorithms.py::TestEdgeCases::test_large_service_time  PASSED
 
-========================= 33 passed in 0.09s =========================
+========================= 60 passed in 3.09s =========================
 ```
 
 ### Test coverage areas
@@ -228,10 +240,34 @@ tests/test_algorithms.py::TestEdgeCases::test_large_service_time  PASSED
 | `TestRoundRobin` | 5 | Quantum behaviour, total time, single customer |
 | `TestRunAll` | 3 | All-algorithm runner correctness |
 | `TestEdgeCases` | 3 | Single customer, idle CPU gap, large burst |
+| `TestInputValidation` | 5 | Invalid quantum, arrival, and service values |
+| `TestPreemptionMetrics` | 2 | Execution segments and waiting/response metrics |
+| `TestMetricsValidation` | 1 | Rejection of unfinished scheduling results |
+| `TestCSVIO` | 7 | Case-insensitive headers and strict, atomic imports |
+| `TestCustomerQueueState` | 4 | Queue CRUD and atomic row append |
+| `TestSchedulingService` | 4 | Algorithm dispatch and comparison |
+| `TestPackaging` | 1 | Project metadata and pytest configuration |
+| `TestExecutionTimeline` | 1 | Chronological Gantt animation |
+| `TestGUIIntegration` | 2 | Tkinter lifecycle and GUI state behavior |
 
 ---
 
 ## 📝 Changelog
+
+### v3.0 — December 2026
+- ✦ Redesigned the GUI as a 3D-inspired anime crystal-HUD interface
+- 🆕 Kira Queue Academy branded header and arena-style visual hierarchy
+- 🆕 Neon dark theme with cyan, purple, and pink accents
+- 🆕 Clean light crystal theme
+- 🆕 Queue unit counter and improved status feedback
+- 🆕 Keyboard shortcuts for customer entry, simulation, comparison, deletion, and help
+- 🆕 Chronological CPU-segment Gantt animation
+- 🆕 GUI lifecycle cleanup and stale-state clearing
+- 🆕 Testable queue state and scheduling service modules
+- 🆕 Strict atomic CSV handling and preemptive execution metrics
+- 🆕 `pyproject.toml` packaging and `queue-simulator` console entry point
+- 🆕 Linux, macOS, and Windows CI test workflow
+- 🆕 60-test pytest suite
 
 ### v2.0 — May 2026
 - ✅ **Fixed** SJF returning results in wrong order (unsorted `finished` list)

@@ -1,0 +1,7 @@
+unit: scheduling-engine
+commit: false
+candidate_splits:
+  - id: "src/algorithms.py:22-186"
+    drivers: [concern_split, reuse_split]
+    rationale: "Six scheduling policies share event progression and result sorting patterns but are implemented as separate long loops, creating repeated logic."
+    source_slice: {file: src/algorithms.py, lines: [22, 186]}

@@ -1,0 +1,21 @@
+# Project Structure
+
+- Project type: Desktop application / Python library package
+- Primary entry point: `queue_gui.py:8`
+- Source layout:
+  - `src/models.py`: scheduling data model
+  - `src/algorithms.py`: scheduling algorithms and comparison runner
+  - `src/metrics.py`: dataframe metrics and Matplotlib rendering
+  - `src/gui.py`: Tkinter application, state, controls, CSV I/O, and animation
+- Test layout:
+  - `tests/test_algorithms.py`: algorithm behavior tests
+- Layers:
+  - Presentation: `src/gui.py`, `queue_gui.py`
+  - Application/coordination: `src/gui.py`
+  - Domain/scheduling: `src/models.py`, `src/algorithms.py`
+  - Output/analytics: `src/metrics.py`
+- Major functional areas:
+  - Customer queue entry and management
+  - FCFS, SJF, SRTF, priority, and Round Robin simulation
+  - Gantt and comparison visualization
+  - Metrics display and CSV/image export

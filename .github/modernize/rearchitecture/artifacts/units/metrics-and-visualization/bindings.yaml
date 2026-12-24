@@ -1,0 +1,9 @@
+unit: metrics-and-visualization
+bindings:
+  - type: convention
+    name: "Matplotlib axes"
+    source_loc: "src/metrics.py:66"
+    target: "plot_gantt"
+    must_appear_in_target: true
+    notes: "Plotting mutates and redraws the supplied axes."
+runtime_config: []

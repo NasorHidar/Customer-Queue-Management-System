@@ -1,0 +1,9 @@
+unit: application-entrypoint
+bindings:
+  - type: convention
+    name: "__main__"
+    source_loc: "queue_gui.py:13"
+    target: "main"
+    must_appear_in_target: true
+    notes: "The launcher must not start the GUI on module import."
+runtime_config: []

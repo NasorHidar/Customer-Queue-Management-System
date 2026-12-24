@@ -1,0 +1,118 @@
+units:
+  - name: application-entrypoint
+    trigger: cli
+    trigger_detail: "python queue_gui.py"
+    source_anchors:
+      - path: queue_gui.py
+        line: 8
+    exported_signature:
+      - method: "None main()"
+        source_loc: "queue_gui.py:8"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: desktop-workspace
+        via: "QueueGUI(root)"
+    shared_refs: []
+
+  - name: desktop-workspace
+    trigger: page
+    trigger_detail: "Tk root window and QueueGUI controls"
+    source_anchors:
+      - path: src/gui.py
+        line: 58
+    exported_signature:
+      - method: "QueueGUI QueueGUI.__init__(tk.Tk)"
+        source_loc: "src/gui.py:58"
+        stability: must_preserve
+    dynamic_entrypoints:
+      - target: "src.gui.QueueGUI"
+        mechanism: convention
+        source_loc: "queue_gui.py:9"
+    depends_on:
+      - unit: scheduling-engine
+        via: "algorithm dispatch and run_all"
+      - unit: metrics-and-visualization
+        via: "compute_metrics, compute_averages, plot_gantt, plot_comparison"
+    shared_refs:
+      - module: customer-model
+        used_fields:
+          - id
+          - arrival
+          - service
+          - priority
+          - start
+          - finish
+          - remaining
+
+  - name: scheduling-engine
+    trigger: api
+    trigger_detail: "Public scheduling functions and run_all"
+    source_anchors:
+      - path: src/algorithms.py
+        line: 22
+    exported_signature:
+      - method: "List[Customer] fcfs(List[Customer])"
+        source_loc: "src/algorithms.py:22"
+        stability: frozen
+      - method: "List[Customer] sjf_nonpreemptive(List[Customer])"
+        source_loc: "src/algorithms.py:39"
+        stability: frozen
+      - method: "List[Customer] srtf_preemptive(List[Customer])"
+        source_loc: "src/algorithms.py:65"
+        stability: frozen
+      - method: "List[Customer] priority_nonpreemptive(List[Customer])"
+        source_loc: "src/algorithms.py:97"
+        stability: frozen
+      - method: "List[Customer] priority_preemptive(List[Customer])"
+        source_loc: "src/algorithms.py:123"
+        stability: frozen
+      - method: "List[Customer] round_robin(List[Customer], int)"
+        source_loc: "src/algorithms.py:155"
+        stability: frozen
+      - method: "Dict[str, List[Customer]] run_all(List[Customer], int)"
+        source_loc: "src/algorithms.py:189"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: customer-model
+        used_fields:
+          - id
+          - arrival
+          - service
+          - priority
+          - start
+          - finish
+          - remaining
+
+  - name: metrics-and-visualization
+    trigger: api
+    trigger_detail: "Metrics DataFrame and Matplotlib plotting functions"
+    source_anchors:
+      - path: src/metrics.py
+        line: 25
+    exported_signature:
+      - method: "pd.DataFrame compute_metrics(List[Customer])"
+        source_loc: "src/metrics.py:25"
+        stability: frozen
+      - method: "dict compute_averages(pd.DataFrame)"
+        source_loc: "src/metrics.py:53"
+        stability: frozen
+      - method: "None plot_gantt(plt.Axes, List[Customer], str, bool)"
+        source_loc: "src/metrics.py:66"
+        stability: must_preserve
+      - method: "None plot_comparison(plt.Axes, Dict[str, List[Customer]], str, bool)"
+        source_loc: "src/metrics.py:120"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: customer-model
+        used_fields:
+          - id
+          - arrival
+          - service
+          - priority
+          - start
+          - finish

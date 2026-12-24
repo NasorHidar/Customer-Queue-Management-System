@@ -1,0 +1,27 @@
+modules:
+  - name: customer-model
+    kind: dto
+    source_loc: "src/models.py:9"
+    used_by_units:
+      - desktop-workspace
+      - scheduling-engine
+      - metrics-and-visualization
+    fields:
+      - name: id
+        type: int
+      - name: arrival
+        type: int
+      - name: service
+        type: int
+      - name: priority
+        type: int
+      - name: start
+        type: Optional[int]
+      - name: finish
+        type: Optional[int]
+      - name: remaining
+        type: Optional[int]
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Small in-memory DTO/domain model shared across all scheduling and presentation paths."

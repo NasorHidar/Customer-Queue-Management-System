@@ -1,0 +1,38 @@
+unit: scheduling-engine
+side_effects:
+  - source_loc: "src/algorithms.py:22"
+    effect: "Deep-copies input and returns sorted Customer results."
+    must_preserve: true
+  - source_loc: "src/algorithms.py:189"
+    effect: "Executes all six algorithms and returns one result list per label."
+    must_preserve: true
+branches:
+  - source_loc: "src/algorithms.py:39"
+    condition: "CPU is idle before the next arrival."
+    behavior: "Advances time to the next arrival."
+    must_preserve: true
+  - source_loc: "src/algorithms.py:65"
+    condition: "A ready customer has shorter remaining service."
+    behavior: "Preempts the current customer and executes the shorter remaining job."
+    must_preserve: true
+  - source_loc: "src/algorithms.py:123"
+    condition: "A newly arrived customer has higher priority."
+    behavior: "Preempts the current customer according to priority and arrival."
+    must_preserve: true
+  - source_loc: "src/algorithms.py:155"
+    condition: "A customer's remaining service exceeds the quantum."
+    behavior: "Runs for the quantum and requeues the customer."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/algorithms.py:155"
+    trigger: "Round Robin quantum is zero or negative."
+    outcome: "Current implementation may loop indefinitely."
+    contract: "Public scheduling API must reject invalid quantum."
+    must_preserve: false
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/algorithms.py:22"
+    scope: "Each scheduling call is an isolated deep-copied computation."
+    isolation: "none"
+    must_preserve: true

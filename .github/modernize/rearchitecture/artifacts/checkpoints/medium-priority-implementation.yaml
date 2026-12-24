@@ -1,0 +1,27 @@
+metadata:
+  generated: "2026-12-24"
+  source_tasks: "User medium-priority improvement request"
+  last_updated: "2026-12-24"
+summary:
+  total_tasks: 4
+  completed_tasks: 4
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+tasks:
+  - task_id: "MP-1-extract-queue-state"
+    description: "Separate customer queue state from the Tkinter view."
+    status: "completed"
+  - task_id: "MP-2-extract-scheduling-service"
+    description: "Centralize algorithm dispatch and metrics orchestration."
+    status: "completed"
+  - task_id: "MP-3-add-service-and-packaging-tests"
+    description: "Expand tests for queue state, scheduling, and project metadata."
+    status: "completed"
+  - task_id: "MP-4-add-project-automation"
+    description: "Add package configuration and CI test/lint workflow."
+    status: "completed"
+validation:
+  passed: true
+  errors: []
+  warnings: []

@@ -1,0 +1,71 @@
+contracts:
+  - name: desktop-customer-input
+    unit: desktop-workspace
+    type: sdk
+    stability: must_preserve
+    source_loc: "src/gui.py:330"
+    contract:
+      method: "add_customer"
+      path: "Tk Add Customer controls"
+      request: "arrival:int, service:int, priority:int"
+      response: "customer row added; status updated"
+      error: "messagebox for invalid integer, negative arrival, or service < 1"
+      auth: "none"
+    target_contract:
+      method: "Preserve integer customer input and validation behavior"
+      notes: "No external wire format."
+    semantic_divergence: []
+
+  - name: csv-customer-import
+    unit: desktop-workspace
+    type: file
+    stability: must_preserve
+    source_loc: "src/gui.py:498"
+    contract:
+      method: "CSV import"
+      path: "Arrival,Service,Priority columns"
+      request: "numeric text fields"
+      response: "customers appended and customer table refreshed"
+      error: "messagebox containing import exception"
+      auth: "none"
+    target_contract:
+      method: "Preserve CSV import with validated, case-insensitive headers"
+      notes: "Improve atomicity and validation without silently coercing invalid rows."
+    semantic_divergence:
+      - field: header names
+        issue: "README advertises case-insensitive headers, but implementation recognizes only exact or lower-case variants."
+        source_loc: "src/gui.py:502"
+
+  - name: csv-results-export
+    unit: desktop-workspace
+    type: file
+    stability: may_change
+    source_loc: "src/gui.py:515"
+    contract:
+      method: "CSV export"
+      path: "selected output path"
+      request: "last_df: pandas DataFrame"
+      response: "CSV file written"
+      error: "messagebox containing export exception"
+      auth: "none"
+    target_contract:
+      method: "Preserve export of the complete metrics table"
+      notes: "Expose stable column names and catch only relevant file/DataFrame errors."
+    semantic_divergence: []
+
+  - name: gantt-image-export
+    unit: metrics-and-visualization
+    type: file
+    stability: may_change
+    source_loc: "src/gui.py:529"
+    contract:
+      method: "savefig"
+      path: "PNG or PDF file"
+      request: "Matplotlib Figure"
+      response: "image file written"
+      error: "messagebox containing save exception"
+      auth: "none"
+    target_contract:
+      method: "Preserve PNG/PDF save behavior"
+      notes: "Preserve 150 DPI and tight bounding box unless changed explicitly."
+    semantic_divergence: []

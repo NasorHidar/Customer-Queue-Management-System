@@ -1,0 +1,37 @@
+unit: metrics-and-visualization
+side_effects:
+  - source_loc: "src/metrics.py:25"
+    effect: "Creates a per-customer pandas metrics DataFrame."
+    must_preserve: true
+  - source_loc: "src/metrics.py:66"
+    effect: "Redraws the supplied Matplotlib Gantt axes."
+    must_preserve: true
+  - source_loc: "src/metrics.py:120"
+    effect: "Redraws the supplied Matplotlib comparison axes."
+    must_preserve: true
+branches:
+  - source_loc: "src/metrics.py:91"
+    condition: "A customer lacks start or finish."
+    behavior: "Omits that customer from the Gantt chart."
+    must_preserve: true
+  - source_loc: "src/metrics.py:94"
+    condition: "Gantt bar width is at least 2."
+    behavior: "Centers the time label inside the bar."
+    must_preserve: true
+  - source_loc: "src/metrics.py:96"
+    condition: "Gantt bar width is less than 2."
+    behavior: "Places the time label immediately after the bar."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/metrics.py:34"
+    trigger: "Customer remains unfinished."
+    outcome: "Fallback sets finish to start and can mask a scheduling failure."
+    contract: "Metrics API should not silently mask unfinished customers."
+    must_preserve: false
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/metrics.py:25"
+    scope: "Metric DataFrame construction is an isolated synchronous transformation."
+    isolation: "none"
+    must_preserve: true

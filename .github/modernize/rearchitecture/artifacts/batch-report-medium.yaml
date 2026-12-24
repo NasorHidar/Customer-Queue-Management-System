@@ -1,0 +1,80 @@
+batch_id: "MP-20261224"
+completed_tasks:
+  - "MP-1-extract-queue-state"
+  - "MP-2-extract-scheduling-service"
+  - "MP-3-add-service-and-packaging-tests"
+  - "MP-4-add-project-automation"
+blocked_tasks: []
+files_changed:
+  MP-1-extract-queue-state:
+    - file: "src/queue_state.py"
+      change_type: "created"
+      description: "Added GUI-independent customer queue state."
+    - file: "src/gui.py"
+      change_type: "modified"
+      description: "Connected customer CRUD to CustomerQueueState."
+  MP-2-extract-scheduling-service:
+    - file: "src/scheduling_service.py"
+      change_type: "created"
+      description: "Added algorithm dispatch and metrics orchestration."
+    - file: "src/gui.py"
+      change_type: "modified"
+      description: "Replaced direct algorithm dispatch with SchedulingService."
+  MP-3-add-service-and-packaging-tests:
+    - file: "tests/test_algorithms.py"
+      change_type: "modified"
+      description: "Added queue state and scheduling service tests."
+    - file: "tests/test_packaging.py"
+      change_type: "created"
+      description: "Added project metadata and pytest configuration tests."
+  MP-4-add-project-automation:
+    - file: "pyproject.toml"
+      change_type: "created"
+      description: "Added package metadata, pytest, and Ruff configuration."
+    - file: ".github/workflows/tests.yml"
+      change_type: "created"
+      description: "Added CI test and lint workflow."
+upstream_artifacts_consumed:
+  MP-1-extract-queue-state:
+    - artifact: ".github/modernize/rearchitecture/artifacts/units/desktop-workspace/unit_decomposition.yaml"
+      used_for: "GUI concern split"
+  MP-2-extract-scheduling-service:
+    - artifact: ".github/modernize/rearchitecture/artifacts/units/desktop-workspace/unit_decomposition.yaml"
+      used_for: "Application and scheduling responsibility boundary"
+  MP-3-add-service-and-packaging-tests:
+    - artifact: ".github/modernize/rearchitecture/artifacts/units/scheduling-engine/unit_decomposition.yaml"
+      used_for: "Scheduling test seams"
+  MP-4-add-project-automation:
+    - artifact: ".github/modernize/rearchitecture/artifacts/tech-stack.md"
+      used_for: "Existing Python and pytest stack"
+traceability:
+  - requirement: "MP-1"
+    plan_item: "Medium-Priority 1"
+    task: "MP-1-extract-queue-state"
+    files: ["src/queue_state.py", "src/gui.py", "tests/test_algorithms.py"]
+    status: "completed"
+  - requirement: "MP-2"
+    plan_item: "Medium-Priority 2"
+    task: "MP-2-extract-scheduling-service"
+    files: ["src/scheduling_service.py", "src/gui.py", "tests/test_algorithms.py"]
+    status: "completed"
+  - requirement: "MP-3"
+    plan_item: "Medium-Priority 3"
+    task: "MP-3-add-service-and-packaging-tests"
+    files: ["tests/test_algorithms.py", "tests/test_packaging.py"]
+    status: "completed"
+  - requirement: "MP-4"
+    plan_item: "Medium-Priority 4"
+    task: "MP-4-add-project-automation"
+    files: ["pyproject.toml", ".github/workflows/tests.yml"]
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings: []
+test_results:
+  medium-priority:
+    command: "python -m pytest tests -q"
+    passed: 57
+    failed: 0
+    skipped: 0
+    failures: []

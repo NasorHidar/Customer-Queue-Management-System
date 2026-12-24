@@ -1,0 +1,26 @@
+unit: application-entrypoint
+side_effects:
+  - source_loc: "queue_gui.py:9"
+    effect: "Creates the Tk root and constructs QueueGUI."
+    must_preserve: true
+  - source_loc: "queue_gui.py:11"
+    effect: "Starts the Tk main event loop."
+    must_preserve: true
+branches:
+  - source_loc: "queue_gui.py:13"
+    condition: "File is executed as the script entrypoint."
+    behavior: "Calls main(); importing the module does not start the GUI."
+    must_preserve: true
+error_paths:
+  - source_loc: "queue_gui.py:12"
+    trigger: "KeyboardInterrupt during mainloop."
+    outcome: "Cleanly exits without a traceback."
+    contract: "No external process result contract."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "queue_gui.py:11"
+    scope: "Tk GUI event dispatch; no transaction boundary."
+    isolation: "none"
+    must_preserve: false
